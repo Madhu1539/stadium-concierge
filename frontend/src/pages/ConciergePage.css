@@ -1,0 +1,136 @@
+.concierge-page {
+  display: flex;
+  height: calc(100vh - var(--navbar-height));
+  overflow: hidden;
+}
+
+/* Sidebar */
+.concierge-page__sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  padding: var(--space-5);
+  border-right: var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  overflow-y: auto;
+}
+
+.concierge-page__sidebar-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.concierge-page__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.concierge-page__action-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-base);
+  text-align: left;
+}
+
+.concierge-page__action-btn:hover:not(:disabled) {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-text-primary);
+  transform: translateX(4px);
+}
+
+.concierge-page__action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.concierge-page__action-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* Emergency button variant */
+.concierge-page__action-btn--emergency {
+  border: 1px solid hsla(0, 78%, 55%, 0.3);
+  background: var(--severity-red-bg);
+}
+
+.concierge-page__action-btn--emergency .concierge-page__action-icon {
+  color: var(--severity-red);
+}
+
+.concierge-page__action-btn--emergency:hover:not(:disabled) {
+  background: hsla(0, 78%, 55%, 0.2);
+  border-color: var(--severity-red);
+  color: var(--severity-red);
+}
+
+.concierge-page__sidebar-info {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  padding-top: var(--space-4);
+  border-top: var(--border-subtle);
+}
+
+/* Main Chat */
+.concierge-page__chat {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .concierge-page {
+    flex-direction: column;
+  }
+
+  .concierge-page__sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: var(--space-3);
+    border-right: none;
+    border-bottom: var(--border-subtle);
+    gap: var(--space-2);
+  }
+
+  .concierge-page__sidebar-title {
+    display: none;
+  }
+
+  .concierge-page__sidebar-info {
+    display: none;
+  }
+
+  .concierge-page__actions {
+    flex-direction: row;
+    gap: var(--space-2);
+  }
+
+  .concierge-page__action-btn {
+    white-space: nowrap;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+  }
+
+  .concierge-page__chat {
+    flex: 1;
+    min-height: 0;
+  }
+}

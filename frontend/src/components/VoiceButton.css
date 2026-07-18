@@ -1,0 +1,38 @@
+.voice-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid hsla(220, 15%, 30%, 0.4);
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.voice-btn:hover {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-text-muted);
+}
+
+.voice-btn--active {
+  background: var(--severity-red-bg);
+  color: var(--severity-red);
+  border-color: var(--severity-red);
+  animation: mic-pulse 1.5s ease-in-out infinite;
+}
+
+.voice-btn__ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--severity-red);
+  opacity: 0.5;
+  animation: mic-pulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+}

@@ -1,0 +1,99 @@
+.advisory-card {
+  padding: 0;
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.advisory-card--red {
+  border-left: 3px solid var(--severity-red);
+}
+
+.advisory-card--yellow {
+  border-left: 3px solid var(--severity-yellow);
+}
+
+.advisory-card--green {
+  border-left: 3px solid var(--severity-green);
+}
+
+.advisory-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.advisory-card__header:hover {
+  background: hsla(220, 15%, 20%, 0.3);
+}
+
+.advisory-card__header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.advisory-card__info {
+  min-width: 0;
+}
+
+.advisory-card__headline {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.advisory-card__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.advisory-card__toggle {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: var(--space-1);
+}
+
+/* Body */
+.advisory-card__body {
+  padding: 0 var(--space-4) var(--space-4);
+  border-top: var(--border-subtle);
+  margin-top: 0;
+}
+
+.advisory-card__body-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-3);
+  line-height: 1.6;
+}
+
+.advisory-card__briefing {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: hsla(220, 15%, 18%, 0.5);
+  border-radius: var(--radius-sm);
+  border: 1px dashed hsla(220, 15%, 30%, 0.4);
+}
+
+.advisory-card__briefing h5 {
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.advisory-card__briefing p {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}

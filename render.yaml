@@ -1,0 +1,49 @@
+services:
+  # 🏟️ PostgreSQL Database with pgvector support
+  - type: db
+    name: smart-stadiums-db
+    plan: free
+    postgresMajorVersion: "16"
+
+  # ⚙️ FastAPI Backend Web Service
+  - type: web
+    name: smart-stadiums-backend
+    env: docker
+    rootDir: backend
+    dockerfilePath: Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false  # Must be supplied in the Render Dashboard
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smart-stadiums-db
+          property: connectionString
+      - key: EMBEDDING_MODEL
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.5-flash
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ORIGINS
+        value: "*"  # Or restrict to your frontend URL after deployment
+
+  # 🎨 React (Vite) Frontend Static Site
+  - type: web
+    name: smart-stadiums-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    plan: free
+    routes:
+      - type: rewrite
+        src: /*
+        dest: /index.html
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: smart-stadiums-backend
+          type: web
+          property: url

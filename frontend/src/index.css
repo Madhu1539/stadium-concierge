@@ -1,0 +1,252 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   AI Stadium Concierge — Design System
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── CSS Custom Properties (Design Tokens) ─────────────────────────────── */
+
+:root {
+  /* Colors — Dark Stadium Theme */
+  --color-bg-primary: hsl(220, 22%, 6%);
+  --color-bg-secondary: hsl(220, 18%, 10%);
+  --color-bg-surface: hsl(220, 16%, 14%);
+  --color-bg-surface-hover: hsl(220, 16%, 18%);
+  --color-bg-glass: hsla(220, 18%, 14%, 0.65);
+
+  --color-text-primary: hsl(0, 0%, 95%);
+  --color-text-secondary: hsl(220, 10%, 65%);
+  --color-text-muted: hsl(220, 10%, 45%);
+
+  --color-primary: hsl(160, 84%, 40%);
+  --color-primary-hover: hsl(160, 84%, 48%);
+  --color-primary-glow: hsla(160, 84%, 45%, 0.25);
+
+  --color-accent: hsl(38, 92%, 55%);
+  --color-accent-hover: hsl(38, 92%, 63%);
+  --color-accent-glow: hsla(38, 92%, 55%, 0.2);
+
+  --color-danger: hsl(0, 78%, 55%);
+  --color-danger-glow: hsla(0, 78%, 55%, 0.2);
+
+  --color-warning: hsl(38, 92%, 55%);
+  --color-success: hsl(160, 84%, 40%);
+
+  /* Severity Colors */
+  --severity-green: hsl(145, 70%, 45%);
+  --severity-green-bg: hsla(145, 70%, 45%, 0.12);
+  --severity-yellow: hsl(42, 95%, 55%);
+  --severity-yellow-bg: hsla(42, 95%, 55%, 0.12);
+  --severity-red: hsl(0, 78%, 55%);
+  --severity-red-bg: hsla(0, 78%, 55%, 0.12);
+
+  /* Typography */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Outfit', 'Inter', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Borders */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+  --border-subtle: 1px solid hsla(220, 15%, 25%, 0.5);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px hsla(0, 0%, 0%, 0.3);
+  --shadow-md: 0 4px 16px hsla(0, 0%, 0%, 0.4);
+  --shadow-lg: 0 8px 32px hsla(0, 0%, 0%, 0.5);
+  --shadow-glow-primary: 0 0 20px var(--color-primary-glow);
+  --shadow-glow-accent: 0 0 20px var(--color-accent-glow);
+
+  /* Glass effect */
+  --glass-blur: blur(16px);
+  --glass-bg: hsla(220, 18%, 12%, 0.7);
+  --glass-border: 1px solid hsla(220, 15%, 30%, 0.3);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Layout */
+  --navbar-height: 64px;
+}
+
+/* ── Reset & Base ──────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Subtle animated background gradient */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, hsla(160, 80%, 35%, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, hsla(38, 90%, 50%, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 90% 70% at 50% 50%, hsla(220, 60%, 30%, 0.05) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(220, 10%, 40%, 0.4);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(220, 10%, 50%, 0.6);
+}
+
+/* ── Utility Classes ───────────────────────────────────────────────────── */
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge--green {
+  background: var(--severity-green-bg);
+  color: var(--severity-green);
+}
+
+.badge--yellow {
+  background: var(--severity-yellow-bg);
+  color: var(--severity-yellow);
+}
+
+.badge--red {
+  background: var(--severity-red-bg);
+  color: var(--severity-red);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ── Animations ────────────────────────────────────────────────────────── */
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px var(--color-danger-glow); }
+  50% { box-shadow: 0 0 20px var(--color-danger-glow); }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsla(0, 78%, 55%, 0.4); }
+  50% { box-shadow: 0 0 0 12px hsla(0, 78%, 55%, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease forwards;
+}
+
+/* ── #root layout ──────────────────────────────────────────────────────── */
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}

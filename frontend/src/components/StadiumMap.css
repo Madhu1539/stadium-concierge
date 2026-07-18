@@ -1,0 +1,64 @@
+.stadium-map {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.stadium-map__svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 20px hsla(0, 0%, 0%, 0.4));
+}
+
+.stadium-map__zone {
+  cursor: pointer;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.stadium-map__zone:hover {
+  filter: brightness(1.2);
+}
+
+.stadium-map__zone:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Pulsing red glow on zones with RED advisories */
+.stadium-map__zone--critical {
+  animation: zone-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes zone-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.4) drop-shadow(0 0 8px hsla(0, 78%, 55%, 0.6)); }
+}
+
+.stadium-map__tooltip {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.stadium-map__tooltip strong {
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+}
+
+.stadium-map__tooltip span {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}

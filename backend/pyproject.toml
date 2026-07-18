@@ -1,0 +1,39 @@
+[project]
+name = "stadium-concierge-backend"
+version = "0.1.0"
+description = "AI Stadium Concierge — FastAPI backend for FIFA World Cup 2026"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]",
+    "sqlalchemy[asyncio]>=2.0",
+    "asyncpg",
+    "alembic",
+    "pgvector>=0.3",
+    "google-genai>=1.0",
+    "sse-starlette",
+    "langdetect",
+    "pydantic-settings",
+    "python-dotenv",
+    "httpx",
+    "aiosqlite",
+    "pandas",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "httpx",
+]
+local-embeddings = [
+    "sentence-transformers",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app"]
+
