@@ -65,11 +65,6 @@ class AdvisoryResponse(BaseModel):
     total: int
 
 
-class ZoneHistoryRequest(BaseModel):
-    """Query params for zone history."""
-    limit: int = Field(default=12, le=100)
-
-
 class SimulateTickResponse(BaseModel):
     """Response after advancing the simulation."""
     tick: int

@@ -12,7 +12,7 @@ from collections.abc import AsyncIterator
 
 from google import genai
 from google.genai import types
-from google.genai.errors import APIError, ClientError
+from google.genai.errors import APIError
 
 from app.config import settings
 

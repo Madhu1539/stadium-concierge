@@ -3,7 +3,7 @@ import DensityHeatmap from '../components/DensityHeatmap';
 import AdvisoryCard from '../components/AdvisoryCard';
 import TrendSparkline from '../components/TrendSparkline';
 import { Play, RefreshCw, AlertTriangle, TrendingUp, TrendingDown, MapPin, Activity, Clock, Users, CheckCircle } from 'lucide-react';
-import { formatDensity, getDensityLabel, getDensityColor, formatTime } from '../utils/formatters';
+import { formatDensity, getDensityLabel, getDensityColor } from '../utils/formatters';
 import { useRef } from 'react';
 import './CrowdDashboardPage.css';
 

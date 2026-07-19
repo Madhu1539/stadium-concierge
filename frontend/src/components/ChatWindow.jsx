@@ -57,7 +57,7 @@ export default function ChatWindow({
         setInput('');
       }
     }
-  }, [speechHook.transcript, speechHook.isListening]);
+  }, [speechHook.transcript, speechHook.isListening, onSendMessage]);
 
   const handleSubmit = (e) => {
     e.preventDefault();

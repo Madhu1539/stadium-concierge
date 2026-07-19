@@ -3,7 +3,6 @@ import { SUPPORTED_LANGUAGES } from '../utils/constants';
 import './LanguageSelector.css';
 
 export default function LanguageSelector({ value, onChange }) {
-  const selected = SUPPORTED_LANGUAGES.find(l => l.code === value) || SUPPORTED_LANGUAGES[0];
 
   return (
     <div className="lang-selector">

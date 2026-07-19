@@ -4,8 +4,7 @@ Crowd API router — density heatmap, forecasts, advisories, and simulation.
 
 import logging
 import os
-import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from sqlalchemy import select
@@ -15,7 +14,6 @@ from app.db.models import CrowdReading, Zone, ReadingSource
 from app.db.session import get_db
 from app.schemas.crowd import (
     AdvisoryResponse,
-    DensityReading,
     DensityResponse,
     ForecastResponse,
     SimulateTickResponse,

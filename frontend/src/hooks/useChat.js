@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { streamChat } from '../api/chatApi';
 
 /**
@@ -10,7 +10,6 @@ export function useChat() {
   const [sessionId, setSessionId] = useState(null);
   const [language, setLanguage] = useState('auto');
   const [detectedLanguage, setDetectedLanguage] = useState('en');
-  const abortRef = useRef(null);
 
   const sendMessage = useCallback(async (text) => {
     if (!text.trim() || isStreaming) return;

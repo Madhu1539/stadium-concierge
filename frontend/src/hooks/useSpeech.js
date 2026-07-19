@@ -55,7 +55,7 @@ export function useSpeech() {
       if (recognitionRef.current) {
         try {
           recognitionRef.current.abort();
-        } catch (e) {
+        } catch {
           // ignore already stopped/aborted
         }
       }

@@ -11,7 +11,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import chat, crowd, health
 from app.config import settings
 from app.db.models import Base
-from app.db.session import engine
 
 logging.basicConfig(
     level=getattr(logging, settings.log_level),

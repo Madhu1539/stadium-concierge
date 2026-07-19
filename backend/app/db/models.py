@@ -6,9 +6,7 @@ import enum
 import uuid
 from datetime import datetime
 
-from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
-    Column,
     DateTime,
     Enum,
     Float,
