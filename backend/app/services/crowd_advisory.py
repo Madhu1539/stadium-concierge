@@ -1,6 +1,6 @@
 """
 Crowd advisory generation — evaluates density thresholds and generates
-plain-English staff briefings via Claude.
+plain-English staff briefings via Gemini.
 """
 
 import logging

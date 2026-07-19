@@ -1,11 +1,24 @@
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
+/** Shared error handler for API responses. */
+async function handleResponse(res) {
+  if (!res.ok) {
+    let detail = `Server returned HTTP ${res.status}`;
+    try {
+      const errBody = await res.json();
+      detail = errBody?.detail || errBody?.message || detail;
+    } catch { /* body was not JSON */ }
+    throw new Error(detail);
+  }
+  return res.json();
+}
+
 /**
  * Get current density for all zones.
  */
 export async function getDensity() {
   const res = await fetch(`${API_BASE}/api/crowd/density`);
-  return res.json();
+  return handleResponse(res);
 }
 
 /**
@@ -13,7 +26,7 @@ export async function getDensity() {
  */
 export async function getZoneHistory(zoneId, limit = 12) {
   const res = await fetch(`${API_BASE}/api/crowd/density/${zoneId}/history?limit=${limit}`);
-  return res.json();
+  return handleResponse(res);
 }
 
 /**
@@ -21,7 +34,7 @@ export async function getZoneHistory(zoneId, limit = 12) {
  */
 export async function getForecast(horizon = 30) {
   const res = await fetch(`${API_BASE}/api/crowd/forecast?horizon=${horizon}`);
-  return res.json();
+  return handleResponse(res);
 }
 
 /**
@@ -29,7 +42,7 @@ export async function getForecast(horizon = 30) {
  */
 export async function getAdvisories() {
   const res = await fetch(`${API_BASE}/api/crowd/advisories`);
-  return res.json();
+  return handleResponse(res);
 }
 
 /**
@@ -42,7 +55,7 @@ export async function generateAdvisories() {
       'X-Admin-Key': 'stadium-admin-2026'
     }
   });
-  return res.json();
+  return handleResponse(res);
 }
 
 /**
@@ -55,5 +68,5 @@ export async function simulateTick() {
       'X-Admin-Key': 'stadium-admin-2026'
     }
   });
-  return res.json();
+  return handleResponse(res);
 }
