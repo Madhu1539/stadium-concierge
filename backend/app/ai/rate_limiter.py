@@ -18,7 +18,7 @@ class RateLimiter:
         
         # Initialize client if not seen before
         if client_ip not in self.tokens:
-            self.tokens[client_ip] = self.capacity
+            self.tokens[client_ip] = self.capacity - 1.0
             self.last_check[client_ip] = now
             return True
 

@@ -77,3 +77,82 @@ async def test_chat_concierge_retrieves_history(client: AsyncClient, db_session:
     assert data["messages"][0]["content"] == "Hello"
     assert data["messages"][1]["role"] == "assistant"
     assert data["messages"][1]["content"] == "Hi there!"
+
+@pytest.mark.asyncio
+async def test_chat_concierge_stream_endpoint(client: AsyncClient):
+    """Test that the SSE chat stream endpoint returns streaming tokens."""
+    mock_tokens = ["Hello", " world", "!"]
+
+    async def mock_stream_reply(*args, **kwargs):
+        for token in mock_tokens:
+            yield {"token": token, "done": False}
+        yield {
+            "token": "",
+            "done": True,
+            "sources": [],
+            "session_id": str(uuid.uuid4()),
+            "detected_language": "en"
+        }
+
+    with patch("app.services.concierge.concierge_service.stream_reply") as mock_stream:
+        mock_stream.side_effect = mock_stream_reply
+
+        payload = {
+            "message": "Hello stream",
+            "language": "en",
+            "session_id": None
+        }
+
+        async with client.stream("POST", "/api/chat/stream", json=payload) as response:
+            assert response.status_code == 200
+            assert "text/event-stream" in response.headers["content-type"]
+            
+            body = ""
+            async for line in response.aiter_lines():
+                if line.startswith("data: "):
+                    body += line[6:]
+            
+            assert "Hello" in body
+            assert "world" in body
+            assert '"done": true' in body
+
+@pytest.mark.asyncio
+async def test_chat_rate_limiting(client: AsyncClient):
+    """Test that the rate limiter blocks requests after exceeding the limit."""
+    from app.ai.rate_limiter import chat_rate_limiter
+    
+    # Temporarily set rate limiter capacity to 1 for easy testing
+    original_rate = chat_rate_limiter.rate
+    original_capacity = chat_rate_limiter.capacity
+    chat_rate_limiter.rate = 1
+    chat_rate_limiter.capacity = 1
+    chat_rate_limiter.tokens.clear()
+    
+    try:
+        payload = {
+            "message": "Rate limit test",
+            "language": "en",
+            "session_id": None
+        }
+        
+        with patch("app.services.concierge.llm_client.generate", new_callable=AsyncMock) as mock_llm_gen, \
+             patch("app.ai.retriever.Retriever.search", new_callable=AsyncMock) as mock_retrieval, \
+             patch("app.services.concierge.translate_to_english", new_callable=AsyncMock) as mock_translate:
+            
+            mock_llm_gen.return_value = "Response"
+            mock_retrieval.return_value = []
+            mock_translate.side_effect = lambda text, lang: text
+            
+            # First request should pass
+            res1 = await client.post("/api/chat", json=payload)
+            assert res1.status_code == 200
+            
+            # Second request should be rate limited (429)
+            res2 = await client.post("/api/chat", json=payload)
+            assert res2.status_code == 429
+            assert "Too Many Requests" in res2.json()["detail"]
+    finally:
+        # Restore rate limiter settings
+        chat_rate_limiter.rate = original_rate
+        chat_rate_limiter.capacity = original_capacity
+        chat_rate_limiter.tokens.clear()
